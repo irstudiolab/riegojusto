@@ -3,144 +3,279 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AguaFrontera - Gestion de Riego</title>
+    <title>RiegoJusto — Turnos de riego con criterios que cualquiera puede revisar</title>
+    <meta name="description" content="Plataforma para registrar parcelas, solicitudes, disponibilidad y turnos de riego en la Región Cibao Noroeste.">
+    <link rel="icon" href="imagenes/isotipo.png" type="image/png">
     <link rel="stylesheet" href="estilos.css">
 </head>
 
 <body>
 
     <header>
-        <img src="imagenes/logo.png" alt="Logo del proyecto" width="150">
-        <h1>AguaFrontera</h1>
-        <p class="subtitulo">Agua para todos, pero no al mismo tiempo</p>
-    </header>
+        <div class="barra-superior">
 
-    <nav>
-        <a href="#inicio">Inicio</a>
-        <a href="#problema">Problema</a>
-        <a href="#funcionalidades">Funcionalidades</a>
-        <a href="#usuarios">Usuarios</a>
-    </nav>
+            <a href="index.html" class="logo">
+                <img src="imagenes/logo-riegojusto.png" alt="RiegoJusto, tecnología para el agro">
+            </a>
+
+            <div class="acciones">
+                <a href="login.html" class="enlace-sesion">Iniciar sesión</a>
+                <a href="registro.html" class="boton boton-principal">Regístrate</a>
+                <label for="abrir-menu" class="boton-menu" aria-label="Abrir menú">&#9776;</label>
+            </div>
+
+            <input type="checkbox" id="abrir-menu">
+
+            <nav aria-label="Navegación principal">
+                <ul class="menu">
+                    <li class="servicios">
+                        <span class="titulo-servicios">Servicios</span>
+                        <ul class="submenu">
+                            <li><a href="parcela.html">Registrar parcela</a></li>
+                            <li><a href="solicitud.html">Solicitar riego</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="turnos.html">Turnos</a></li>
+                    <li><a href="disponibilidad.html">Disponibilidad</a></li>
+                    <li><a href="acerca.html">Acerca</a></li>
+                    <li><a href="contactos.html">Contactos</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
 
     <main>
 
         <section id="inicio" class="presentacion">
+            <div class="contenido-hero">
+                <div class="texto-hero">
 
-            <div>
-                <h2>Gestion inteligente del agua de riego</h2>
+                    <span class="etiqueta-region">Región Cibao Noroeste · República Dominicana</span>
 
-                <p>
-                    AguaFrontera es una plataforma disenada para ayudar a los
-                    productores agricolas de la Region Cibao Noroeste a organizar
-                    las solicitudes, disponibilidad y turnos de riego.
-                </p>
+                    <h1>¿Quién recibe agua primero cuando no alcanza para todos?</h1>
 
-                <p>
-                    El sistema busca facilitar una distribucion mas organizada
-                    del agua cuando el recurso disponible no es suficiente para
-                    atender a todos los productores al mismo tiempo.
-                </p>
+                    <p class="entrada">
+                        RiegoJusto ordena los turnos de riego con criterios registrados
+                        y públicos. Cada productor puede ver cuándo le toca y por qué.
+                    </p>
+
+                    <div class="hero-botones">
+                        <a href="turnos.html" class="boton boton-principal">Ver turnos del sector</a>
+                        <a href="acerca.html" class="boton boton-secundario">Cómo se decide</a>
+                    </div>
+
+                </div>
             </div>
-
-            <img src="imagenes/riego-imagen.png" alt="Productores junto a una compuerta de canal de riego, con un tecnico anotando y cultivos al fondo">
-
-        </section>
-
-        <section id="region" class="informacion">
-            <h2>Region asignada</h2>
-
-            <p>
-                <strong>Region Cibao Noroeste, Republica Dominicana</strong>
-            </p>
-
-            <p>
-                Esta region cuenta con una importante actividad agricola,
-                donde el acceso organizado al agua es fundamental para los
-                productores.
-            </p>
         </section>
 
         <section id="problema" class="informacion">
-
-            <h2>El problema</h2>
+            <h2>Lo que pasa cuando baja el agua</h2>
 
             <p>
-                En el Cibao Noroeste, los productores de platano comparten una misma infraestructura de riego.
-                Cuando el agua escasea, los turnos se asignan de forma informal (llamadas y acuerdos verbales)
-                sin criterios de medicion ni registros, lo que genera conflictos, perdida de cosechas y desperdicio del recurso.
-                AguaFrontera busca hacer visible y auditable ese reparto.
+                Los productores de plátano del Cibao Noroeste comparten la misma
+                infraestructura de riego. Mientras hay agua suficiente, nadie discute.
+                Cuando escasea, empiezan las llamadas.
             </p>
 
             <p>
-                Factores como el tamano de la parcela, la etapa del cultivo,
-                el consumo anterior y la urgencia de la solicitud pueden
-                influir en la planificacion de los turnos.
+                El turno se acuerda por teléfono, sin registro y sin criterios medidos.
+                Una parcela puede ser más extensa. Otra puede estar en fase crítica del
+                cultivo. Otro productor pudo haber regado dos días antes. Nada de eso
+                queda anotado, así que después nadie puede comprobar si el reparto fue justo.
             </p>
 
+            <p class="destacado">
+                El resultado: conflictos entre vecinos, cosechas perdidas y agua desperdiciada.
+            </p>
         </section>
 
-        <section id="usuarios" class="informacion">
+        <section id="turnos" class="informacion">
+            <h2>Turnos de esta semana</h2>
 
-            <h2>Usuarios principales</h2>
+            <p class="destacado">Agua disponible del sector: 62 %</p>
 
-            <ul>
-                <li>Productores agricolas de platano del Cibao Noroeste.</li>
-                <li>Coordinadores de juntas de regantes.</li>
-                <li>Tecnicos de campo.</li>
-            </ul>
+            <div class="tabla-scroll">
+                <table>
+                    <caption>Calendario público del sector, por código de parcela</caption>
+                    <thead>
+                        <tr>
+                            <th>Parcela</th>
+                            <th>Fecha y hora</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>014</td>
+                            <td>Martes, 8:00 a. m.</td>
+                            <td><span class="estado estado-completado">Completado</span></td>
+                        </tr>
+                        <tr>
+                            <td>027</td>
+                            <td>Miércoles, 6:30 a. m.</td>
+                            <td><span class="estado estado-pendiente">Pendiente</span></td>
+                        </tr>
+                        <tr>
+                            <td>009</td>
+                            <td>Lunes, 7:00 a. m.</td>
+                            <td><span class="estado estado-vencido">Vencido</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
+            <a href="turnos.html" class="enlace-mas">Ver calendario completo &rarr;</a>
         </section>
 
-        <section id="funcionalidades">
-
-            <h2>Funcionalidades prioritarias</h2>
+        <section id="plataforma">
+            <h2>Lo que puedes hacer</h2>
 
             <div class="contenedor-funciones">
 
                 <section class="funcion">
-                    <h3>Registro de parcelas</h3>
+                    <h3>Registrar tu parcela</h3>
                     <p>
-                        Permitir registrar informacion de las parcelas,
-                        incluyendo productor, ubicacion, tamano y tipo de
-                        cultivo.
+                        Productor, ubicación, extensión y tipo de cultivo quedan
+                        registrados una sola vez.
                     </p>
                 </section>
 
                 <section class="funcion">
-                    <h3>Solicitudes de riego</h3>
+                    <h3>Solicitar riego</h3>
                     <p>
-                        Los productores podran registrar solicitudes de agua
-                        indicando la cantidad necesaria y el momento en que
-                        necesitan el recurso.
+                        Pides agua indicando tu parcela y la fase del cultivo,
+                        sin depender de que alguien conteste el teléfono.
                     </p>
                 </section>
 
                 <section class="funcion">
-                    <h3>Turnos y prioridades</h3>
+                    <h3>Consultar tu turno</h3>
                     <p>
-                        El sistema permitira organizar los turnos de riego
-                        tomando en cuenta diferentes criterios de prioridad.
+                        Ves cuándo te toca y qué criterios pesaron para que fuera
+                        esa posición y no otra.
                     </p>
                 </section>
 
                 <section class="funcion">
-                    <h3>Seguimiento y alertas</h3>
+                    <h3>Recibir avisos</h3>
                     <p>
-                        Los usuarios podran consultar el estado de las
-                        solicitudes y recibir alertas relacionadas con sus
-                        turnos de riego.
+                        Alertas de escasez, cambios de turno o mantenimiento
+                        del canal de riego.
                     </p>
                 </section>
 
             </div>
+        </section>
 
+        <section id="criterios" class="informacion">
+            <h2>Cómo se decide un turno</h2>
+
+            <p>
+                El orden no lo define quien llame primero. Se calcula con criterios
+                que la junta de regantes acuerda en asamblea y que cualquiera puede consultar.
+            </p>
+
+            <div class="tabla-scroll">
+                <table>
+                    <caption>Criterios que determinan la prioridad de riego</caption>
+                    <thead>
+                        <tr>
+                            <th>Criterio</th>
+                            <th>Por qué pesa</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Fase del cultivo</td>
+                            <td>Un plátano en llenado de fruto sufre daño irreversible</td>
+                        </tr>
+                        <tr>
+                            <td>Extensión de la parcela</td>
+                            <td>La necesidad real de agua crece con el área sembrada</td>
+                        </tr>
+                        <tr>
+                            <td>Consumo reciente</td>
+                            <td>Quien ya regó cede el turno a quien lleva más tiempo esperando</td>
+                        </tr>
+                        <tr>
+                            <td>Días desde el último turno</td>
+                            <td>Evita que una parcela quede rezagada de forma indefinida</td>
+                        </tr>
+                        <tr>
+                            <td>Lluvia reciente</td>
+                            <td>Regar cuando ya llovió desperdicia un recurso escaso</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="nota">
+                Los pesos de cada criterio los define la asamblea de productores,
+                no el sistema. RiegoJusto aplica lo acordado y guarda con qué valores
+                se decidió.
+            </p>
+
+            <a href="acerca.html" class="enlace-mas">Ver todos los criterios &rarr;</a>
+        </section>
+
+        <section id="usuarios">
+            <h2>Para quién lo estamos construyendo</h2>
+
+            <ul>
+                <li>
+                    <strong>Productores agrícolas.</strong>
+                    Consultan su turno, solicitan riego y entienden por qué les tocó esa posición.
+                </li>
+                <li>
+                    <strong>Coordinadores de juntas de regantes.</strong>
+                    Publican el agua disponible, validan solicitudes y generan el calendario.
+                </li>
+                <li>
+                    <strong>Técnicos de campo.</strong>
+                    Revisan el plan de riego del día, operan compuertas y reportan averías.
+                </li>
+                <li>
+                    <strong>Comunidad e instituciones.</strong>
+                    Consultan reglas y resultados sin necesidad de cuenta.
+                </li>
+            </ul>
         </section>
 
     </main>
 
     <footer>
-        <p>AguaFrontera - Proyecto Universitario</p>
-        <p>Region Cibao Noroeste | Republica Dominicana</p>
+        <div class="footer-contenido">
+
+            <div class="footer-marca">
+                <p class="footer-nombre">RiegoJusto</p>
+                <p>Tecnología para el agro</p>
+                <p>Región Cibao Noroeste, República Dominicana</p>
+            </div>
+
+            <div class="footer-columna">
+                <p class="footer-titulo">Plataforma</p>
+                <ul>
+                    <li><a href="turnos.html">Turnos</a></li>
+                    <li><a href="disponibilidad.html">Disponibilidad</a></li>
+                    <li><a href="acerca.html">Acerca</a></li>
+                    <li><a href="contactos.html">Contactos</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-columna">
+                <p class="footer-titulo">Contacto</p>
+                <ul>
+                    <li>Junta de regantes: 809-000-0000</li>
+                    <li>contacto@riegojusto.do</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <p class="footer-base">
+            &copy; 2026 RiegoJusto · Proyecto académico, Universidad Autónoma de Santo Domingo
+        </p>
     </footer>
 
 </body>
