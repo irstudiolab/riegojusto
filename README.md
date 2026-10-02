@@ -20,18 +20,19 @@ Subdominio futuro	api.riegojusto.do
 Región inicial	Cibao Noroeste
 Equipo
 Integrante	Matrícula	Rol
-Glimmer Wendy Méndez López	100193595	Coordinación de proyecto y documentación
-Henry Jr. Ramón De La Rosa	100625931	Análisis de requerimientos y UX
-Ismailyn María Reyes	100437845	Diseño de interfaz y accesibilidad
-Alejandro Rodríguez Montero	100578292	Arquitectura de datos y backend
-Anyi Carelis Calcaño López	100730165	Pruebas y calidad
+- Glimmer Wendy Méndez López	100193595	Coordinación de proyecto y documentación
+- Henry Jr. Ramón De La Rosa	100625931	Análisis de requerimientos y UX
+- Ismailyn María Reyes	100437845	Diseño de interfaz y accesibilidad
+- Alejandro Rodríguez Montero	100578292	Arquitectura de datos y backend
+- Anyi Carelis Calcaño López	100730165	Pruebas y calidad
+  
 Estructura
 proyecto/
 ├── index.html
 ├── estilos.css
 └── imagenes/
-Stack
 
+Stack
 HTML5, CSS3 y JavaScript, sin frameworks ni dependencias. El sitio es estático: no requiere servidor de aplicaciones ni proceso de compilación.
 
 Cómo verlo en local
@@ -66,28 +67,28 @@ Paleta aprobada en el Hito 2:
 
 Color	HEX	Uso
 
-Azul Agua	
+- Azul Agua	
 #0B5FA5	Marca, navegación, botón primario
 
-Verde Cultivo	
+- Verde Cultivo	
 #2E7D32	Turnos activos y estados de éxito
 
-Ámbar Alerta	
+- Ámbar Alerta	
 #E8A317	Avisos y solicitudes pendientes
 
-Blanco	
+- Blanco	
 #FFFFFF	Fondos principales
 
-Gris Niebla	
+- Gris Niebla	
 #F4F6F8	Tarjetas y secciones alternas
 
-Gris Texto	
+- Gris Texto	
 #1F2933	Texto y títulos
 
-Gris Borde	
+- Gris Borde	
 #9AA5B1	Solo bordes y separadores — no apto para texto
 
-Rojo	
+- Rojo	
 #C62828	Errores, siempre con ícono y texto
 
 Criterios de accesibilidad: contraste mínimo WCAG AA (4.5:1 en texto normal) y ninguna información comunicada únicamente mediante color.
