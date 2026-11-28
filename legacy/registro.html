@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear cuenta — RiegoJusto</title>
+    <meta name="description" content="Crear una cuenta en RiegoJusto.">
+    <link rel="icon" href="imagenes/isotipo.png" type="image/png">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="barra-superior">
+
+            <a href="index.html" class="logo">
+                <img src="imagenes/logo-riegojusto.png" alt="RiegoJusto, tecnología para el agro">
+            </a>
+
+            <div class="acciones">
+                <a href="login.html" class="enlace-sesion">Iniciar sesión</a>
+                <a href="registro.html" class="boton boton-principal">Regístrate</a>
+                <label for="abrir-menu" class="boton-menu" aria-label="Abrir menú">&#9776;</label>
+            </div>
+
+            <input type="checkbox" id="abrir-menu">
+
+            <nav aria-label="Navegación principal">
+                <ul class="menu">
+                    <li class="servicios">
+                        <span class="titulo-servicios">Servicios</span>
+                        <ul class="submenu">
+                            <li><a href="parcela.html">Registrar parcela</a></li>
+                            <li><a href="solicitud.html">Solicitar riego</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="turnos.html">Turnos</a></li>
+                    <li><a href="disponibilidad.html">Disponibilidad</a></li>
+                    <li><a href="acerca.html">Acerca</a></li>
+                    <li><a href="contactos.html">Contactos</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section>
+            <h1>Crear una cuenta</h1>
+
+            <p>
+                Con una cuenta puedes registrar tu parcela, solicitar riego y
+                consultar por qué te tocó el turno que te tocó.
+            </p>
+
+            <form>
+                <label for="nombre">Nombre y apellido</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ramón Pérez" required>
+
+                <label for="cedula">Cédula</label>
+                <input type="text" id="cedula" name="cedula" placeholder="000-0000000-0" required>
+
+                <label for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="809-000-0000" required>
+
+                <label for="correo">Correo electrónico</label>
+                <input type="email" id="correo" name="correo" placeholder="nombre@correo.com" required>
+
+                <label for="junta">Junta de regantes</label>
+                <input type="text" id="junta" name="junta" placeholder="Sector o junta a la que pertenece" required>
+
+                <label for="clave">Contraseña</label>
+                <input type="password" id="clave" name="clave" placeholder="Mínimo 8 caracteres" minlength="8" required>
+
+                <p><a href="index.html" class="boton boton-principal">Crear cuenta</a></p>
+            </form>
+
+            <p class="nota">
+                ¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a>.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-contenido">
+
+            <div class="footer-marca">
+                <p class="footer-nombre">RiegoJusto</p>
+                <p>Tecnología para el agro</p>
+                <p>Región Cibao Noroeste, República Dominicana</p>
+            </div>
+
+            <div class="footer-columna">
+                <p class="footer-titulo">Plataforma</p>
+                <ul>
+                    <li><a href="turnos.html">Turnos</a></li>
+                    <li><a href="disponibilidad.html">Disponibilidad</a></li>
+                    <li><a href="acerca.html">Acerca</a></li>
+                    <li><a href="contactos.html">Contactos</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-columna">
+                <p class="footer-titulo">Contacto</p>
+                <ul>
+                    <li>Junta de regantes: 809-000-0000</li>
+                    <li>contacto@riegojusto.do</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <p class="footer-base">
+            &copy; 2026 RiegoJusto · Proyecto académico, Universidad Autónoma de Santo Domingo
+        </p>
+    </footer>
+
+</body>
+</html>

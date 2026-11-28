@@ -1,0 +1,840 @@
+/* --------------------------------------------------------------------------
+   1. VARIABLES
+   -------------------------------------------------------------------------- */
+:root {
+  /* Verdes y tierra */
+  --verde-bosque:  #1E3F20;   /* encabezados, footer, fondos oscuros */
+  --verde-olivo:   #3B5323;   /* botón primario y acentos */
+  --tierra:        #8C6D53;   /* bordes y detalles decorativos */
+  --crema:         #F5F2EB;   /* fondo general */
+  --blanco:        #FFFFFF;   /* tarjetas y secciones */
+  --texto:         #262220;   /* texto principal */
+  --borde-suave:   #E3DCD2;   /* separadores */
+
+  /* Agua y acento: provienen del logotipo */
+  --azul-agua:     #0B5FA5;   /* presente en el isotipo */
+  --ambar-marca:   #E8A317;   /* ámbar del logotipo, solo sobre fondo oscuro */
+  --ambar-tostado: #8A4E0A;   /* ámbar legible sobre fondos claros */
+  --rojo-tomate:   #C62828;   /* turnos vencidos y errores */
+
+  /* Espaciado — escala de 8 px */
+  --esp-xs: 0.5rem;
+  --esp-sm: 1rem;
+  --esp-md: 1.5rem;
+  --esp-lg: 2.5rem;
+  --esp-xl: 4rem;
+
+  --radio: 6px;
+  --ancho-max: 1200px;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. SELECTORES POR ETIQUETA
+   -------------------------------------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--texto);
+  background-color: var(--crema);
+  margin: 0;
+  padding: 0;
+}
+
+/* header — barra blanca fija en la parte superior de todas las páginas */
+header {
+  position: relative;
+  z-index: 100;
+  width: 100%;
+  background-color: var(--blanco);
+  border-bottom: 1px solid var(--borde-suave);
+  box-shadow: 0 1px 8px rgba(38, 34, 32, 0.07);
+  padding: 0.75rem var(--esp-sm);
+}
+
+nav {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+a {
+  color: var(--verde-olivo);
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--ambar-marca);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+main {
+  margin: 0;
+  padding: 0;
+}
+
+section {
+  margin: 0 auto;
+  padding: var(--esp-lg) var(--esp-md);
+  max-width: var(--ancho-max);
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.15;
+  color: var(--verde-bosque);
+  text-align: left;
+  margin: 0 0 var(--esp-sm) 0;
+}
+
+h2 {
+  font-size: 1.6rem;
+  color: var(--verde-bosque);
+  border-bottom: 2px solid var(--borde-suave);
+  margin: 0 0 var(--esp-md) 0;
+  padding-bottom: var(--esp-xs);
+}
+
+h3 {
+  font-size: 1.1rem;
+  color: var(--verde-olivo);
+  margin: 0 0 var(--esp-xs) 0;
+}
+
+p {
+  margin: 0 0 var(--esp-sm) 0;
+}
+
+ul {
+  margin: 0;
+  padding-left: var(--esp-md);
+}
+
+li {
+  margin-bottom: var(--esp-sm);
+}
+
+strong {
+  color: var(--verde-bosque);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  margin: 0 0 var(--esp-sm) 0;
+}
+
+caption {
+  font-size: 0.9rem;
+  color: var(--texto);
+  text-align: left;
+  padding: 0 0 var(--esp-xs) 0;
+}
+
+th {
+  background-color: var(--verde-bosque);
+  color: var(--blanco);
+  text-align: left;
+  border: 1px solid var(--verde-bosque);
+  padding: var(--esp-xs) var(--esp-sm);
+}
+
+td {
+  border: 1px solid var(--borde-suave);
+  padding: var(--esp-xs) var(--esp-sm);
+  vertical-align: top;
+}
+
+tbody tr {
+  transition: background-color .15s ease;
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--crema);
+}
+
+tbody tr:hover {
+  background-color: #EDE7DC;
+}
+
+form {
+  margin: 0;
+  padding: 0;
+  max-width: 420px;
+}
+
+label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: var(--esp-xs);
+}
+
+input {
+  display: block;
+  width: 100%;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--texto);
+  background-color: var(--blanco);
+  border: 2px solid var(--borde-suave);
+  border-radius: var(--radio);
+  margin-bottom: var(--esp-md);
+  padding: 0.7rem;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--verde-olivo);
+  background-color: var(--crema);
+}
+
+input:not(:placeholder-shown):invalid {
+  border-color: var(--rojo-tomate);
+}
+
+/* footer — franja baja, verde bosque, sin volumen innecesario */
+footer {
+  background-color: var(--verde-bosque);
+  color: #D7DED3;
+  font-size: 0.88rem;
+  text-align: left;
+  margin-top: var(--esp-lg);
+  padding: var(--esp-lg) var(--esp-md) 0 var(--esp-md);
+}
+
+footer p {
+  margin: 0 0 0.35rem 0;
+}
+
+footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+footer li {
+  margin-bottom: 0.35rem;
+}
+
+footer a {
+  font-size: 0.88rem;
+  color: #D7DED3;
+  border-bottom: 1px solid transparent;
+  transition: color .15s ease, border-color .15s ease;
+}
+
+footer a:hover {
+  color: var(--blanco);
+  border-bottom-color: var(--ambar-marca);
+}
+
+
+/* --------------------------------------------------------------------------
+   3. BARRA SUPERIOR
+   -------------------------------------------------------------------------- */
+
+.barra-superior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--esp-sm);
+  margin: 0 auto;
+  max-width: var(--ancho-max);
+}
+
+.logo img {
+  width: 150px;
+}
+
+/* El logo va directo sobre la barra blanca, sin fondo propio */
+.logo {
+  padding: 0;
+}
+
+#abrir-menu {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.boton-menu {
+  display: block;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--verde-bosque);
+  background-color: var(--blanco);
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radio);
+  cursor: pointer;
+  padding: 0.35rem 0.7rem;
+}
+
+.menu {
+  display: none;
+  list-style: none;
+  margin: var(--esp-xs) 0 0 0;
+  padding: var(--esp-xs) 0;
+  width: 100%;
+  background-color: var(--verde-bosque);
+  border-radius: var(--radio);
+}
+
+#abrir-menu:checked ~ nav .menu {
+  display: block;
+}
+
+.menu > li {
+  margin: 0;
+}
+
+.menu a {
+  display: block;
+  font-size: 1.05rem;
+  color: var(--blanco);
+  border-left: 4px solid transparent;
+  padding: 0.75rem var(--esp-sm);
+  transition: color .15s ease, background-color .15s ease, border-color .15s ease;
+}
+
+.menu a:hover {
+  color: var(--ambar-marca);
+  background-color: rgba(255, 255, 255, 0.08);
+  border-left-color: var(--ambar-marca);
+}
+
+.titulo-servicios {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--blanco);
+  padding: 0.75rem var(--esp-sm) 0.25rem var(--esp-sm);
+}
+
+.submenu {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--esp-xs) var(--esp-sm);
+}
+
+.submenu li {
+  margin: 0;
+}
+
+.submenu a {
+  font-size: 0.95rem;
+  padding: 0.55rem var(--esp-sm);
+}
+
+.activo {
+  font-weight: 700;
+  border-left-color: var(--ambar-marca);
+}
+
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-sm);
+  margin-left: auto;
+}
+
+.enlace-sesion {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--verde-bosque);
+  border-bottom: 2px solid transparent;
+  padding-bottom: 2px;
+  white-space: nowrap;
+  transition: color .15s ease, border-color .15s ease;
+}
+
+.enlace-sesion:hover {
+  color: var(--verde-bosque);
+  border-bottom-color: var(--ambar-marca);
+}
+
+/* --------------------------------------------------------------------------
+   4. CLASE 1 — .presentacion
+   Portada de la página principal, con imagen hero y texto de bienvenida.
+   -------------------------------------------------------------------------- */
+.presentacion {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 560px;
+  background-image:
+    linear-gradient(to bottom, rgba(30, 63, 32, 0.55), rgba(20, 35, 21, 0.85)),
+    url('/imagenes/hero-riego.jpg');
+  background-size: cover;
+  background-position: center;
+  text-align: left;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: var(--esp-xl) var(--esp-md);
+}
+
+.contenido-hero {
+  margin: 0 auto;
+  max-width: var(--ancho-max);
+  width: 100%;
+}
+
+.texto-hero {
+  max-width: 680px;
+  color: var(--blanco);
+}
+
+.presentacion h1 {
+  font-size: 2.1rem;
+  color: var(--blanco);
+  margin-bottom: var(--esp-md);
+}
+
+.entrada {
+  font-size: 1.1rem;
+  color: #EFECE6;
+  margin-bottom: var(--esp-lg);
+}
+
+.etiqueta-region {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--blanco);
+  background-color: rgba(59, 83, 35, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  margin-bottom: var(--esp-sm);
+  padding: 0.3rem 0.9rem;
+}
+
+.hero-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-sm);
+}
+
+
+/* --------------------------------------------------------------------------
+   5. CLASE 2 — .informacion
+   Secciones de contenido sobre tarjeta blanca, separadas del fondo crema.
+   -------------------------------------------------------------------------- */
+.informacion {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde-suave);
+  border-radius: 12px;
+  margin: var(--esp-lg) auto;
+  padding: var(--esp-lg) var(--esp-md);
+}
+
+
+/* --------------------------------------------------------------------------
+   6. CLASE 3 — .funcion
+   Cada funcionalidad de la plataforma como bloque visual propio.
+   -------------------------------------------------------------------------- */
+.contenedor-funciones {
+  display: grid;
+  gap: var(--esp-md);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.funcion {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde-suave);
+  border-left: 4px solid var(--verde-olivo);
+  border-radius: var(--radio);
+  text-align: left;
+  margin: 0;
+  padding: var(--esp-md);
+  transition: border-left-width .15s ease, background-color .15s ease;
+}
+
+.funcion:hover {
+  border-left-width: 9px;
+  background-color: var(--crema);
+}
+
+.funcion p {
+  margin-bottom: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. BOTONES
+   -------------------------------------------------------------------------- */
+.boton {
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  border: 1px solid transparent;
+  border-radius: var(--radio);
+  margin: 0;
+  padding: 0.75rem 1.5rem;
+  transition: background-color .2s ease, border-color .2s ease, transform .15s ease;
+}
+
+.boton:hover {
+  transform: translateY(-2px);
+}
+
+.boton:active {
+  transform: translateY(0);
+}
+
+.boton-principal {
+  color: var(--blanco);
+  background-color: var(--verde-olivo);
+}
+
+.boton-principal:hover {
+  background-color: var(--verde-bosque);
+}
+
+.boton-secundario {
+  color: var(--blanco);
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.boton-secundario:hover {
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+/* El botón de registro en la barra superior es más compacto */
+header .boton-principal {
+  font-size: 0.9rem;
+  border-color: rgba(255, 255, 255, 0.3);
+  padding: 0.45rem 1rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   8. ESTADOS DE TURNO
+   Nunca comunican solo con color: siempre llevan la palabra escrita.
+   -------------------------------------------------------------------------- */
+.estado {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  margin: 0;
+  padding: 0.15rem 0.7rem;
+}
+
+.estado-completado {
+  color: var(--blanco);
+  background-color: var(--verde-olivo);
+}
+
+.estado-pendiente {
+  color: var(--texto);
+  background-color: var(--ambar-marca);
+}
+
+.estado-vencido {
+  color: var(--blanco);
+  background-color: var(--rojo-tomate);
+}
+
+
+/* --------------------------------------------------------------------------
+   9. TEXTOS Y ENLACES AUXILIARES
+   -------------------------------------------------------------------------- */
+.destacado {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--verde-bosque);
+  border-left: 4px solid var(--ambar-tostado);
+  margin-bottom: var(--esp-md);
+  padding-left: var(--esp-sm);
+}
+
+.nota {
+  font-size: 0.9rem;
+  background-color: var(--crema);
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radio);
+  margin-bottom: 0;
+  padding: var(--esp-sm);
+}
+
+/* Enlaces dentro del contenido: subrayado discreto que se enciende en ámbar */
+main p a,
+.nota a,
+.enlace-mas {
+  color: var(--verde-olivo);
+  border-bottom: 2px solid var(--borde-suave);
+  padding-bottom: 1px;
+  transition: color .15s ease, border-color .15s ease;
+}
+
+main p a:hover,
+.nota a:hover,
+.enlace-mas:hover {
+  color: var(--verde-bosque);
+  border-bottom-color: var(--ambar-marca);
+}
+
+.enlace-mas {
+  display: inline-block;
+  font-weight: 700;
+  margin-top: var(--esp-xs);
+}
+
+.tabla-scroll {
+  overflow-x: auto;
+  margin-bottom: var(--esp-sm);
+}
+
+.imagen-seccion {
+  border: 1px solid var(--borde-suave);
+  border-radius: 12px;
+  margin-top: var(--esp-md);
+}
+
+
+.footer-contenido {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-lg);
+  margin: 0 auto;
+  max-width: var(--ancho-max);
+  padding-bottom: var(--esp-lg);
+}
+
+.footer-marca {
+  flex: 1 1 240px;
+}
+
+.footer-nombre {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--blanco);
+  margin-bottom: var(--esp-xs);
+}
+
+.footer-columna {
+  flex: 0 1 190px;
+}
+
+.footer-titulo {
+  font-weight: 700;
+  color: var(--blanco);
+  margin-bottom: var(--esp-xs);
+}
+
+/* Línea inferior: el crédito académico, discreto */
+.footer-base {
+  font-size: 0.8rem;
+  color: #A9B5A6;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin: 0 auto;
+  padding: var(--esp-sm) 0;
+  max-width: var(--ancho-max);
+}
+
+
+/* --------------------------------------------------------------------------
+   10. PÁGINAS EN DESARROLLO
+   -------------------------------------------------------------------------- */
+.en-construccion {
+  background-color: var(--blanco);
+  border: 2px dashed var(--tierra);
+  border-radius: 12px;
+  text-align: center;
+  margin: var(--esp-lg) auto;
+  padding: var(--esp-xl) var(--esp-md);
+}
+
+.en-construccion h1 {
+  text-align: center;
+}
+
+.aviso {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--blanco);
+  background-color: var(--ambar-tostado);
+  border-radius: 999px;
+  margin-bottom: var(--esp-md);
+  padding: 0.35rem 1rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   11. IDENTIFICADOR ÚNICO (id)
+
+   #inicio — portada de la página principal. Lleva id porque es un elemento
+   único e irrepetible y porque es el destino del logo.
+   -------------------------------------------------------------------------- */
+#inicio {
+  border-bottom: 5px solid var(--ambar-marca);
+}
+
+
+/* --------------------------------------------------------------------------
+   12. PANTALLAS MEDIANAS Y GRANDES (≥ 768 px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+
+  body {
+    font-size: 18px;
+  }
+
+  header {
+    padding: var(--esp-sm) var(--esp-lg);
+  }
+
+  .logo img {
+    width: 165px;
+  }
+
+  .boton-menu {
+    display: none;
+  }
+
+  .barra-superior {
+    flex-wrap: nowrap;
+  }
+
+  /* El nav queda entre el logo y las acciones; las acciones van al extremo */
+  nav {
+    width: auto;
+    margin: 0 auto;
+  }
+
+  .acciones {
+    order: 3;
+    margin-left: 10px;
+  }
+
+  /* El menú se muestra siempre, en fila y sin fondo propio */
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-md);
+    margin: 0;
+    padding: 0;
+    width: auto;
+    background-color: transparent;
+  }
+
+  .menu > li {
+    position: relative;
+  }
+
+  .menu a {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--verde-bosque);
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    padding: 0.4rem 0;
+  }
+
+  .menu a:hover {
+    color: var(--verde-bosque);
+    background-color: transparent;
+    border-bottom-color: var(--ambar-marca);
+  }
+
+  .titulo-servicios {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--verde-bosque);
+    cursor: default;
+    padding: 0.4rem 0;
+  }
+
+  .activo {
+    border-bottom-color: var(--ambar-marca);
+  }
+
+  /* Submenú desplegable al pasar el cursor o enfocar con teclado */
+  .submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    min-width: 215px;
+    background-color: var(--verde-bosque);
+    border-radius: var(--radio);
+    padding: var(--esp-xs) 0;
+  }
+
+  .servicios:hover .submenu,
+  .servicios:focus-within .submenu {
+    display: block;
+  }
+
+  .submenu a {
+    color: var(--blanco);
+    border-bottom: none;
+    padding: 0.55rem var(--esp-sm);
+  }
+
+  .submenu a:focus-visible {
+    outline-offset: -3px;
+  }
+
+    .submenu a:hover {
+    color: var(--ambar-marca);
+    background-color: rgba(232, 163, 23, 0.12);
+    border-left: 3px solid var(--ambar-marca);
+    padding-left: calc(var(--esp-sm) - 3px);
+  }
+
+  section {
+    padding: var(--esp-xl) var(--esp-lg);
+  }
+
+  .presentacion {
+    min-height: 78vh;
+    padding: 5rem var(--esp-lg);
+  }
+
+  .presentacion h1 {
+    font-size: 2.9rem;
+  }
+
+  .entrada {
+    font-size: 1.2rem;
+  }
+
+  .informacion {
+    padding: var(--esp-xl) var(--esp-lg);
+  }
+
+}
+/* Adaptaciones de los componentes React; se conserva la identidad visual original. */
+.skip{position:absolute;left:1rem;top:-5rem;background:white;padding:.7rem;z-index:150}.skip:focus{top:.5rem}
+button,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.7}button:focus-visible,select:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid var(--azul-agua);outline-offset:3px}
+.titulo-servicios{border:0;background:none;text-align:left;cursor:pointer;font-family:inherit}.boton-menu{margin:0}.nav-abierto .menu{display:block}.submenu-abierto{display:block}
+@media(min-width:768px){.nav-abierto .menu{display:flex}.servicios .submenu-abierto{display:block}}
+.modulo form{max-width:none;margin-bottom:var(--esp-md)}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:var(--esp-sm)}.fields input,.fields select{display:block;width:100%;margin-top:.35rem;margin-bottom:.5rem;padding:.7rem;border:2px solid #7b8a72;border-radius:var(--radio);background:var(--blanco);color:var(--texto)}.fields input:focus{outline:2px solid var(--azul-agua);outline-offset:2px}.modulo button{background:var(--verde-olivo);color:white;border:1px solid var(--verde-bosque);padding:.5rem .85rem;border-radius:var(--radio);margin:.25rem}.scroll{overflow-x:auto}.error{color:#a51f1f;font-weight:bold}.mensaje:empty{display:none}.estado-cancelado{background:#ece7e2;color:#49392d}fieldset{border:0;margin:0;padding:0;min-width:0}fieldset:disabled input{opacity:.7}.clima{margin-top:var(--esp-lg)}

@@ -1,0 +1,16 @@
+{
+  "name": "riegojusto",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "setup": "npm ci --prefix backend && npm ci --prefix frontend",
+    "dev:api": "npm --prefix backend start",
+    "dev:web": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "start": "node scripts/start.cjs",
+    "test": "npm --prefix backend test"
+  }
+}
