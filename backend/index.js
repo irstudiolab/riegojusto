@@ -3,6 +3,10 @@ const path = require('node:path');
 const {sql, connect, close} = require('./db');
 const app = express();
 app.use(express.json({limit:'32kb'}));
+const {mountAuth,guardWrites} = require('./auth');
+mountAuth(app);
+require('./agua').mountAgua(app);
+app.use(['/api/productores','/api/sectores','/api/parcelas','/api/turnos'],guardWrites);
 const text = (v,n) => typeof v === 'string' && v.trim().length > 0 && v.trim().length <= n;
 const id = v => Number.isInteger(v) && v > 0 && v <= 2147483647;
 const date = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && v.slice(0,4) !== '0000' && !isNaN(Date.parse(v)) && new Date(v).toISOString().slice(0,10) === v;
@@ -68,8 +72,8 @@ app.use((err,q,r,next)=>{
   r.status(500).json({error:'Error interno o conexión a la base de datos no disponible'});
 });
 async function start(){
-  try {const pool=await connect();await pool.request().query('SELECT TOP (0) id FROM dbo.Parcelas');
-    const server=app.listen(process.env.PORT||3000,()=>console.log('RiegoJusto listo — Azure SQL conectado'));
+  try {const pool=await connect();await pool.request().query('SELECT TOP (0) id FROM dbo.Parcelas; SELECT TOP (0) id FROM dbo.Usuarios; SELECT TOP (0) usuarioId FROM dbo.Sesiones; SELECT TOP (0) id FROM dbo.RecursosHidricos');
+    const server=app.listen(process.env.PORT||3000,(err)=>{if(err){console.error('No se pudo abrir el puerto:',err.code);close().finally(()=>{process.exitCode=1;});return;}console.log('RiegoJusto listo — Azure SQL conectado');});
     for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>server.close(async()=>{await close();process.exit(0);}));
     return server;
   } catch(e){console.error('No se pudo iniciar Azure SQL:',e.message);await close();process.exitCode=1;}

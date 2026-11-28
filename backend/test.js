@@ -3,10 +3,15 @@ const test=require('node:test');const assert=require('node:assert/strict');
 // No se ejecuta contra Azure sin consentimiento explícito (RUN_DB_TESTS=1).
 test('CRUD de cuatro recursos con Azure SQL',{skip:process.env.RUN_DB_TESTS!=='1'},async()=>{
  const {app}=require('./index');const {connect,close}=require('./db');await connect();
- const server=app.listen(0);const base='http://127.0.0.1:'+server.address().port+'/api';const created=[];
- async function call(path,method,status,body){const r=await fetch(base+path,{method,headers:{'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});const v=await r.json();assert.equal(r.status,status,JSON.stringify(v));return v;}
+ assert.ok(process.env.QA_EMAIL && process.env.QA_PASSWORD, 'Configura QA_EMAIL y QA_PASSWORD de una cuenta ficticia existente');
+ const server=app.listen(0);const base='http://127.0.0.1:'+server.address().port+'/api';const created=[];let cookie='';
+ async function call(path,method,status,body){const r=await fetch(base+path,{method,headers:{'Content-Type':'application/json',...(cookie?{Cookie:cookie}:{})},...(body?{body:JSON.stringify(body)}:{})});const v=await r.json();const c=r.headers.get('set-cookie');if(c)cookie=c.split(';')[0];assert.equal(r.status,status,JSON.stringify(v));return v;}
  async function add(resource,body){const v=await call('/'+resource,'POST',201,body);created.push([resource,v.datos.id]);return v.datos.id;}
  try{
+  await call('/productores','POST',401,{nombre:'No autorizado'});
+  await call('/auth/login','POST',401,{correo:process.env.QA_EMAIL,clave:'ClaveIncorrecta123!'});
+  await call('/auth/login','POST',200,{correo:process.env.QA_EMAIL,clave:process.env.QA_PASSWORD});
+  assert.ok((await call('/auth/me','GET',200)).usuario);
   const tag='QA '+Date.now();
   const productorId=await add('productores',{nombre:tag,telefono:null});
   const sectorId=await add('sectores',{nombre:tag,municipio:'Mao'});
@@ -22,5 +27,7 @@ test('CRUD de cuatro recursos con Azure SQL',{skip:process.env.RUN_DB_TESTS!=='1
   await call('/productores/'+productorId,'DELETE',409);
   await call('/sectores/'+sectorId,'DELETE',409);
   while(created.length){const [resource,n]=created.at(-1);await call('/'+resource+'/'+n,'DELETE',200);created.pop();await call('/'+resource+'/'+n,'GET',404);}
- }finally{try{for(const [resource,n] of created.reverse()){await fetch(base+'/'+resource+'/'+n,{method:'DELETE'}).catch(()=>{});}}finally{await new Promise(resolve=>server.close(resolve));await close();}}
+  await call('/auth/logout','POST',200,{});assert.equal((await call('/auth/me','GET',200)).usuario,null);
+  await call('/productores','POST',401,{nombre:'No autorizado'});
+ }finally{try{for(const [resource,n] of created.reverse()){await fetch(base+'/'+resource+'/'+n,{method:'DELETE',headers:{Cookie:cookie}}).catch(()=>{});}}finally{if(cookie)await fetch(base+'/auth/logout',{method:'POST',headers:{Cookie:cookie,'Content-Type':'application/json'},body:'{}'}).catch(()=>{});await new Promise(resolve=>server.close(resolve));await close();}}
 });

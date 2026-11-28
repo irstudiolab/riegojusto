@@ -1,6 +1,6 @@
 import {useState,useEffect} from 'react';
 import {Mensaje} from './Interfaz';
-export function Cabecera({pagina}){const [abierto,setAbierto]=useState(false),[servicios,setServicios]=useState(false);useEffect(()=>{setAbierto(false);setServicios(false)},[pagina]);return (<header>
+export function Cabecera({pagina,usuario,onLogout}){const [abierto,setAbierto]=useState(false),[servicios,setServicios]=useState(false);useEffect(()=>{setAbierto(false);setServicios(false)},[pagina]);return (<header>
         <div className="barra-superior">
 
             <a href="#/" className="logo">
@@ -8,8 +8,13 @@ export function Cabecera({pagina}){const [abierto,setAbierto]=useState(false),[s
             </a>
 
             <div className="acciones">
-                <a href="#/login" className="enlace-sesion">Iniciar sesión</a>
-                <a href="#/registro" className="boton boton-principal">Regístrate</a>
+                {usuario ? <>
+                    <span className="enlace-sesion" role="status">Hola, {usuario.nombre}</span>
+                    <button type="button" className="boton boton-principal" onClick={onLogout}>Cerrar sesión</button>
+                </> : <>
+                    <a href="#/login" className="enlace-sesion">Iniciar sesión</a>
+                    <a href="#/registro" className="boton boton-principal">Regístrate</a>
+                </>}
                 <button type="button" className="boton-menu" aria-label="Menú principal" aria-expanded={abierto} aria-controls="navegacion" onClick={()=>setAbierto(v=>!v)}>&#9776;</button>
             </div>
 
@@ -66,7 +71,7 @@ export function Pie(){return (<footer>
             &copy; 2026 RiegoJusto · Proyecto académico, Universidad Autónoma de Santo Domingo
         </p>
     </footer>);}
-export function Calendario({datos,loading,error,reload}){return <section id="turnos" className="informacion"><h2>Calendario público de turnos</h2><p className="destacado">Disponibilidad de agua: sin medición registrada.</p>{loading?<Mensaje>Cargando turnos…</Mensaje>:error?<><Mensaje error>{error}</Mensaje><button className="boton boton-principal" onClick={reload}>Reintentar</button></>:datos.length?<div className="tabla-scroll" tabIndex={0} role="region" aria-label="Calendario público"><table><caption>Calendario público del sector, por código de parcela</caption><thead><tr><th scope="col">Parcela</th><th scope="col">Fecha</th><th scope="col">Estado</th></tr></thead><tbody>{[...datos].sort((a,b)=>a.fecha.localeCompare(b.fecha)).map(t=><tr key={t.id}><td>{String(t.parcelaId).padStart(3,'0')}</td><td>{t.fecha}</td><td><span className={'estado estado-'+t.estado}>{t.estado}</span></td></tr>)}</tbody></table></div>:<p>No hay turnos registrados.</p>}<a href="#/turnos" className="enlace-mas">Ver calendario completo →</a></section>}
+export function Calendario({datos,loading,error,reload}){return <section id="turnos" className="informacion"><h2>Calendario público de turnos</h2><p className="destacado"><a href="#/disponibilidad">Consultar disponibilidad estimada de agua →</a></p>{loading?<Mensaje>Cargando turnos…</Mensaje>:error?<><Mensaje error>{error}</Mensaje><button className="boton boton-principal" onClick={reload}>Reintentar</button></>:datos.length?<div className="tabla-scroll" tabIndex={0} role="region" aria-label="Calendario público"><table><caption>Calendario público del sector, por código de parcela</caption><thead><tr><th scope="col">Parcela</th><th scope="col">Fecha</th><th scope="col">Estado</th></tr></thead><tbody>{[...datos].sort((a,b)=>a.fecha.localeCompare(b.fecha)).map(t=><tr key={t.id}><td>{String(t.parcelaId).padStart(3,'0')}</td><td>{t.fecha}</td><td><span className={'estado estado-'+t.estado}>{t.estado}</span></td></tr>)}</tbody></table></div>:<p>No hay turnos registrados.</p>}<a href="#/turnos" className="enlace-mas">Ver calendario completo →</a></section>}
 export function Inicio({data,loading,error,reload}){return <>
 
         <section id="inicio" className="presentacion">
@@ -84,7 +89,7 @@ export function Inicio({data,loading,error,reload}){return <>
 
                     <div className="hero-botones">
                         <a href="#/turnos" className="boton boton-principal">Ver turnos del sector</a>
-                        <a href="#/acerca" className="boton boton-secundario">Cómo se decide</a>
+                        <a href="#/como-funciona" className="boton boton-secundario">Cómo funciona</a>
                     </div>
 
                 </div>
@@ -196,7 +201,7 @@ export function Inicio({data,loading,error,reload}){return <>
                 Los pesos de cada criterio los define la asamblea de productores, no el sistema. El cálculo automático está previsto; esta versión guarda la justificación del turno.
             </p>
 
-            <a href="#/acerca" className="enlace-mas">Ver todos los criterios &rarr;</a>
+            <a href="#/como-funciona" className="enlace-mas">Ver todos los criterios &rarr;</a>
         </section>
 
         <section id="usuarios">
@@ -220,67 +225,6 @@ export function Inicio({data,loading,error,reload}){return <>
                     Consultan reglas y resultados sin necesidad de cuenta.
                 </li>
             </ul>
-        </section>
-
-    </>}
-export function Login(){return <>
-
-        <section>
-            <h1>Iniciar sesión</h1>
-
-            <p>Entra para consultar tu turno y gestionar tus solicitudes de riego.</p>
-
-            <p className="nota" role="status">Autenticación no implementada en esta versión académica. No introduzcas datos personales.</p><form><fieldset disabled>
-                <label htmlFor="correo-sesion">Correo electrónico</label>
-                <input type="email" id="correo-sesion" name="correo" placeholder="nombre@correo.com" required />
-
-                <label htmlFor="clave-sesion">Contraseña</label>
-                <input type="password" id="clave-sesion" name="clave" placeholder="Tu contraseña" required />
-
-                <p><button className="boton boton-principal" type="button">Entrar</button></p>
-            </fieldset></form>
-
-            <p className="nota">
-                ¿No tienes cuenta? <a href="#/registro">Regístrate</a>.
-            </p>
-        </section>
-
-    </>}
-export function Registro(){return <>
-
-        <section>
-            <h1>Crear una cuenta</h1>
-
-            <p>
-                Con una cuenta puedes registrar tu parcela, solicitar riego y
-                consultar por qué te tocó el turno que te tocó.
-            </p>
-
-            <p className="nota" role="status">Autenticación no implementada en esta versión académica. No introduzcas datos personales.</p><form><fieldset disabled>
-                <label htmlFor="nombre">Nombre y apellido</label>
-                <input type="text" id="nombre" name="nombre" placeholder="Ramón Pérez" required />
-
-                <label htmlFor="cedula">Cédula</label>
-                <input type="text" id="cedula" name="cedula" placeholder="000-0000000-0" required />
-
-                <label htmlFor="telefono">Teléfono</label>
-                <input type="tel" id="telefono" name="telefono" placeholder="809-000-0000" required />
-
-                <label htmlFor="correo">Correo electrónico</label>
-                <input type="email" id="correo" name="correo" placeholder="nombre@correo.com" required />
-
-                <label htmlFor="junta">Junta de regantes</label>
-                <input type="text" id="junta" name="junta" placeholder="Sector o junta a la que pertenece" required />
-
-                <label htmlFor="clave">Contraseña</label>
-                <input type="password" id="clave" name="clave" placeholder="Mínimo 8 caracteres" minLength="8" required />
-
-                <p><button className="boton boton-principal" type="button">Crear cuenta</button></p>
-            </fieldset></form>
-
-            <p className="nota">
-                ¿Ya tienes cuenta? <a href="#/login">Inicia sesión</a>.
-            </p>
         </section>
 
     </>}
